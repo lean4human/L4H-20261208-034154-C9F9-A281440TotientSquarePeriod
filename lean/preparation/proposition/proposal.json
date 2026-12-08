@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "H(0)=0,\\qquad H'=C^7,\\qquad C=\\cosh H.",
+      "id": "formal-series",
+      "lean_fragment": "PowerSeries.constantCoeff H = 0 ∧\n    PowerSeries.derivative H = C ^ 7 ∧\n    C = PowerSeries.C (1 / 2 : ℚ) *\n      ((PowerSeries.exp ℚ).subst H + (PowerSeries.exp ℚ).subst (-H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the integers $a(n)=(2n)![x^{2n}]C(x)$ form OEIS A281440 starting at $n=0$.",
+      "id": "integer-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (a n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every positive integer modulus $k$ this sequence modulo $k$ has an eventual period dividing $\\varphi(k)^2$",
+      "id": "all-positive-moduli",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        Int.ModEq (k : ℤ) (a (n + (Nat.totient k) ^ 2)) (a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec44b1bb9b47c3900c3a56e045b88d4ab2f21385",
+  "reading": {
+    "en": {
+      "contribution": "The target constructs rational formal series and their integer even exponential coefficients, then states the prescribed tail congruence for each positive modulus.",
+      "credit": "OEIS A281440 %N and both %F entries determine the flow. Paul D. Hanna is credited for the sequence entry dated January 21, 2017. Peter Bala added the derivative formula on December 21, 2025. Bala posed the all-positive-moduli conjecture in %C on February 19, 2026. Lien-Hung Su, Zenodo DOI 10.5281/zenodo.23835577, published October 31, 2026, resolves it in Corollary 3.3 via Theorem 3.2. The fixed TrureTuring result supplies a formal proof of this same target.",
+      "motivation": "The square of Euler's totient gives an explicit shift preserving sufficiently late residues of the source-defined sequence for every positive modulus.",
+      "statement": "Let $H,C\\in\\mathbb{Q}[[x]]$ be determined by\n$$\nH(0)=0,\\qquad H'=C^7,\\qquad C=\\cosh H.\n$$\nHere $H$ is the formal integral with zero constant term and $\\cosh H=(\\exp H+\\exp(-H))/2$. Write $C(x)=\\sum_{n\\ge0}a(n)x^{2n}/(2n)!$, so the integers $a(n)=(2n)![x^{2n}]C(x)$ form OEIS A281440 starting at $n=0$.\n\nShow that for every positive integer modulus $k$ this sequence modulo $k$ has an eventual period dividing $\\varphi(k)^2$, where $\\varphi$ is Euler's totient function. Equivalently, for each $k\\ge1$ there is an $N\\ge0$ such that\n$$\na(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad\\text{for all }n\\ge N.\n$$",
+      "title": "OEIS A281440 and eventual periods dividing the square of Euler's totient"
+    },
+    "zh": {
+      "contribution": "目标构造有理形式幂级数及其偶次整数指数系数，并给出对每个正模数成立的尾部同余。",
+      "credit": "Paul D. Hanna 于 2017 年 1 月 21 日署名数列条目。Peter Bala 在 2025 年 12 月 21 日给出导数公式，并于 2026 年 2 月 19 日提出全正模数猜想。Lien-Hung Su 于 2026 年 10 月 31 日发表的 Zenodo 文稿（DOI 10.5281/zenodo.23835577）以定理 3.2 和推论 3.3 证明该结论。TrureTuring 在固定提交中给出同题的 Lean 证明。",
+      "motivation": "欧拉函数的平方给出显式位移，对每个正模数都保持原数列充分靠后各项的余数。",
+      "statement": "设有理形式幂级数 $H,C\\in\\mathbb{Q}[[x]]$ 由下式确定\n$$\nH(0)=0,\\qquad H'=C^7,\\qquad C=\\cosh H.\n$$\n其中 $H$ 是常数项为零的形式原函数，$\\cosh H=(\\exp H+\\exp(-H))/2$。写成 $C(x)=\\sum_{n\\ge0}a(n)x^{2n}/(2n)!$，则整数 $a(n)=(2n)![x^{2n}]C(x)$ 构成从 $n=0$ 开始的 OEIS A281440。\n\n证明对每个正整数模数 $k$，该数列模 $k$ 有一个最终周期，且该周期整除 $\\varphi(k)^2$，其中 $\\varphi$ 是欧拉函数。等价地，对每个 $k\\ge1$，存在 $N\\ge0$，使得\n$$\na(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad\\text{对所有 }n\\ge N.\n$$",
+      "title": "OEIS A281440 的最终周期整除欧拉函数的平方"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-034154-C9F9-A281440TotientSquarePeriod",
+  "review_scope": {
+    "boundary_cases": "At n=0 the identity gives a(0)=1. At n=1 the ordinary coefficient is 1/2 and a(1)=1. For k=1 all integers are congruent. Su covers k=2 with period one. For k≥3 the half-square shift from Theorem 3.2 iterates twice to give the displayed shift.",
+    "correspondence": {
+      "conclusion": "The shift φ(k)^2 itself preserves the tail. This is equivalent to the existence of an eventual period dividing φ(k)^2.",
+      "correspondence": "With S=sinh H the source systems coincide with Su's a=8 and the Lean derivation parameter q=7. Evaluation of its 2n-th iterate on c gives b_{4,1}(n) and the zero-offset OEIS term. The least period of a periodic tail divides every shift preserving an eventual tail.",
+      "definitions": "H is the unique primitive of C^7 with zero constant term. Formal cosh is (exp H + exp(-H))/2. The zero constant of H makes both substitutions defined. The coefficient of x^(2n) in C is multiplied by (2n)!, giving exactly the integer derivative-value column at even orders.",
+      "hypotheses": "H and C lie in Q[[x]]. The sole initial datum H(0)=0 implies C(0)=1. The only modulus hypothesis is k≥1. It includes odd and even prime powers and arbitrary products.",
+      "reviewer": "site-review-JEdzeP_3QEW9ne3KVgetLtJkYjecmBLwL7ZaBKWCxwg",
+      "scope": "Bala posed the all-positive-moduli conjecture in %C on February 19, 2026. Lien-Hung Su, Zenodo DOI 10.5281/zenodo.23835577, published October 31, 2026, resolves it in Corollary 3.3 via Theorem 3.2. The fixed TrureTuring result supplies a formal proof of this same target. OEIS %E and Su Proposition 3.6 discuss the modulus-13 special case. The additional rectangular-layout observation in %E is separate from the precise assertion in %C.",
+      "source_statement": "OEIS A281440 NAME and both FORMULA entries define the sequence. Peter Bala's dated COMMENT of February 19, 2026 asserts eventual periodicity modulo each positive integer with period dividing the square of Euler's totient."
+    },
+    "dependencies": "The fixed Lean proof uses odd-prime operator congruences, a separate second-order argument at 2, then prime-power divisibility and Nat.totient_dvd_of_dvd. Su includes odd-prime eventual vanishing and the 2-primary lifting in Theorem 3.2. The written correspondence is Su §2, Theorem 3.2 and Corollary 3.3, with the zero-offset convention confirmed in Appendix A.5.",
+    "domains": "The coefficient field is Q. Indices n and thresholds N are natural numbers. Coefficients before reduction are integers. The modulus ranges over all k≥1.",
+    "nonvacuity": "Evaluation of D^(2n)c at (0,1) yields integral values before any reduction. The first six are 1, 1, 29, 2605, 478745 and 148838425.",
+    "preparer": "site-publication-ec44b1bb9b47c3900c3a56e045b88d4ab2f21385",
+    "reviewer": "site-review-JEdzeP_3QEW9ne3KVgetLtJkYjecmBLwL7ZaBKWCxwg",
+    "source_sha256": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b",
+    "target_digest": "73edf77305a4a44fe7e4571a04bb55d66fa69cbdb01c1f0d85ff9ee5892e0386"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A281440, %C beginning “Conjecture: the sequence {a(n)} reduced modulo a positive integer k” (Peter Bala, February 19, 2026). See %N for the EGF, %t and %o for the coefficient normalization, and %O for the offset.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in OEIS A281440 on February 19, 2026. Lien-Hung Su proves the all-positive-moduli assertion in Corollary 3.3 of the October 31, 2026 Zenodo manuscript (DOI 10.5281/zenodo.23835577), with the identification A281440(n) = b_{4,1}(n). TrureTuring provides a Lean proof of the same assertion, including the series and integer coefficient witnesses, in D5.S1.Recurrence.Periodic.BalaA281440TotientSquarePeriod.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "revision": "ec44b1bb9b47c3900c3a56e045b88d4ab2f21385",
+    "sha256": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b"
+  },
+  "source_digest": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b",
+  "sources": {
+    "README.md": {
+      "sha256": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Data.Nat.Totient\n\n/-- OEIS A281440 and Bala's eventual-period assertion for every positive modulus. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (H C : PowerSeries ℚ),\n    PowerSeries.constantCoeff H = 0 ∧\n    PowerSeries.derivative H = C ^ 7 ∧\n    C = PowerSeries.C (1 / 2 : ℚ) *\n      ((PowerSeries.exp ℚ).subst H + (PowerSeries.exp ℚ).subst (-H)) ∧\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (a n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C) ∧\n      ∀ k : ℕ, 1 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        Int.ModEq (k : ℤ) (a (n + (Nat.totient k) ^ 2)) (a n)\n",
+    "state": "preparing",
+    "target_digest": "73edf77305a4a44fe7e4571a04bb55d66fa69cbdb01c1f0d85ff9ee5892e0386"
+  },
+  "target_id": "proposition"
+}

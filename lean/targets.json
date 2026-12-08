@@ -24,6 +24,30 @@
           "value": "对每个正整数模数，欧拉函数的平方给出了保持该反函数数列充分靠后各项余数的显式位移。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the identity gives a(0)=1. At n=1 the ordinary coefficient is 1/2 and a(1)=1. For k=1 all integers are congruent. Su covers k=2 with period one. For k≥3 the half-square shift from Theorem 3.2 iterates twice to give the displayed shift.",
+        "correspondence": {
+          "conclusion": "The shift φ(k)^2 itself preserves the tail. This is equivalent to the existence of an eventual period dividing φ(k)^2.",
+          "correspondence": "With S=sinh H the source systems coincide with Su's a=8 and the Lean derivation parameter q=7. Evaluation of its 2n-th iterate on c gives b_{4,1}(n) and the zero-offset OEIS term. The least period of a periodic tail divides every shift preserving an eventual tail.",
+          "definitions": "H is the unique primitive of C^7 with zero constant term. Formal cosh is (exp H + exp(-H))/2. The zero constant of H makes both substitutions defined. The coefficient of x^(2n) in C is multiplied by (2n)!, giving exactly the integer derivative-value column at even orders.",
+          "hypotheses": "H and C lie in Q[[x]]. The sole initial datum H(0)=0 implies C(0)=1. The only modulus hypothesis is k≥1. It includes odd and even prime powers and arbitrary products.",
+          "reviewer": "site-review-JEdzeP_3QEW9ne3KVgetLtJkYjecmBLwL7ZaBKWCxwg",
+          "scope": "Bala posed the all-positive-moduli conjecture in %C on February 19, 2026. Lien-Hung Su, Zenodo DOI 10.5281/zenodo.23835577, published October 31, 2026, resolves it in Corollary 3.3 via Theorem 3.2. The fixed TrureTuring result supplies a formal proof of this same target. OEIS %E and Su Proposition 3.6 discuss the modulus-13 special case. The additional rectangular-layout observation in %E is separate from the precise assertion in %C.",
+          "source_statement": "OEIS A281440 NAME and both FORMULA entries define the sequence. Peter Bala's dated COMMENT of February 19, 2026 asserts eventual periodicity modulo each positive integer with period dividing the square of Euler's totient."
+        },
+        "dependencies": "The fixed Lean proof uses odd-prime operator congruences, a separate second-order argument at 2, then prime-power divisibility and Nat.totient_dvd_of_dvd. Su includes odd-prime eventual vanishing and the 2-primary lifting in Theorem 3.2. The written correspondence is Su §2, Theorem 3.2 and Corollary 3.3, with the zero-offset convention confirmed in Appendix A.5.",
+        "domains": "The coefficient field is Q. Indices n and thresholds N are natural numbers. Coefficients before reduction are integers. The modulus ranges over all k≥1.",
+        "evidence": {
+          "audit_sha256": "ecd1cadcd3692cf855e34494bc68955606e6763f46d12501a37383f6c2d0c8d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64fafb96a33fbae16918b2b8b2f293456fff0a33e8f97347114009b584cba125"
+        },
+        "nonvacuity": "Evaluation of D^(2n)c at (0,1) yields integral values before any reduction. The first six are 1, 1, 29, 2605, 478745 and 148838425.",
+        "preparer": "site-publication-ec44b1bb9b47c3900c3a56e045b88d4ab2f21385",
+        "reviewer": "site-review-JEdzeP_3QEW9ne3KVgetLtJkYjecmBLwL7ZaBKWCxwg",
+        "source_sha256": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b",
+        "target_digest": "73edf77305a4a44fe7e4571a04bb55d66fa69cbdb01c1f0d85ff9ee5892e0386"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "ec44b1bb9b47c3900c3a56e045b88d4ab2f21385",
         "sha256": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73edf77305a4a44fe7e4571a04bb55d66fa69cbdb01c1f0d85ff9ee5892e0386"
     }
   }
