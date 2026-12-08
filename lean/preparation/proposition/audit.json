@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At x-degree zero H has coefficient 0 and C has coefficient 1. The unique H is odd by replacing H(x) by -H(-x), so C is even.",
+      "clause": "formal-series",
+      "conclusion": "The witnesses satisfy the EGF in %N. Setting S=sinh(H) gives S'=C^8 and C'=S C^7, reproducing %F.",
+      "definitions": "H is the unique primitive of C^7 with zero constant term. Formal cosh is (exp H + exp(-H))/2. The zero constant of H makes both substitutions defined.",
+      "dependencies": "Formal differentiation, exponential substitution and the primitive over Q[[x]]. The fixed Lean construction uses H 7, C 7 and cosh_identity 7.",
+      "hypotheses": "H and C lie in Q[[x]]. The sole initial datum H(0)=0 implies C(0)=1.",
+      "nonvacuity": "The integral derivation D(s)=c^8, D(c)=s c^7 and evaluation at (0,1) construct the flow. The first terms are H=x+7x^3/6+... and C=1+x^2/2+29x^4/24+....",
+      "quantifiers": "There exist rational formal series H and C. The coefficient recursion for H' = cosh(H)^7 with H(0)=0 determines H successively and determines C by substitution.",
+      "scope_and_credit": "OEIS A281440 %N and both %F entries determine the flow. Paul D. Hanna is credited for the sequence entry dated January 21, 2017. Peter Bala added the derivative formula on December 21, 2025.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the identity gives a(0)=1. At n=1 the ordinary coefficient is 1/2 and a(1)=1.",
+      "clause": "integer-coefficients",
+      "conclusion": "The equality in Q identifies each integer a(n) with the normalized source coefficient. The index in Su's b_{4,1}(n) is also n.",
+      "definitions": "The coefficient of x^(2n) in C is multiplied by (2n)!, giving exactly the integer derivative-value column at even orders.",
+      "dependencies": "The fixed Lean proof uses evenSequence 7 1 and even_sequence_coefficient 7 1. Unfolding eCoeff gives factorial times the coefficient.",
+      "hypotheses": "C satisfies the previous formal EGF. Nat indexing and integer coefficients match %O and the sequence entry.",
+      "nonvacuity": "Evaluation of D^(2n)c at (0,1) yields integral values before any reduction. The first six are 1, 1, 29, 2605, 478745 and 148838425.",
+      "quantifiers": "A single sequence a : Nat → Int works for every n, including zero.",
+      "scope_and_credit": "OEIS A281440 %O is 0,3, with zero as the starting index. The Mathematica and PARI examples give the (2n)! normalization. Su §2 and Appendix A.5 identify the same integral column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 all integers are congruent. Su covers k=2 with period one. For k≥3 the half-square shift from Theorem 3.2 iterates twice to give the displayed shift.",
+      "clause": "all-positive-moduli",
+      "conclusion": "The shift φ(k)^2 itself preserves the tail. This is equivalent to the existence of an eventual period dividing φ(k)^2.",
+      "definitions": "Int.ModEq (k : ℤ) is congruence of integer coefficients modulo k. Nat.totient k is Euler's totient and the shift is its square.",
+      "dependencies": "The fixed Lean proof uses odd-prime operator congruences, a separate second-order argument at 2, then prime-power divisibility and Nat.totient_dvd_of_dvd. Su includes odd-prime eventual vanishing and the 2-primary lifting in Theorem 3.2.",
+      "hypotheses": "The only modulus hypothesis is k≥1. It includes odd and even prime powers and arbitrary products.",
+      "nonvacuity": "The same coefficients occur for every modulus. The modulo-13 source example has period 72, and the conjecture covers all positive k.",
+      "quantifiers": "For every natural k with 1≤k, there is a natural threshold N depending on k, and the congruence holds for every natural n≥N.",
+      "scope_and_credit": "Bala posed the all-positive-moduli conjecture in %C on February 19, 2026. Lien-Hung Su, Zenodo DOI 10.5281/zenodo.23835577, published October 31, 2026, resolves it in Corollary 3.3 via Theorem 3.2. The fixed TrureTuring result supplies a formal proof of this same target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64fafb96a33fbae16918b2b8b2f293456fff0a33e8f97347114009b584cba125",
+  "repository": "lean4human/L4H-20261208-034154-C9F9-A281440TotientSquarePeriod",
+  "reviewer_operation": "site-review-JEdzeP_3QEW9ne3KVgetLtJkYjecmBLwL7ZaBKWCxwg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the complete dated OEIS COMMENT and its source-defined sequence. The NAME specifies cosh of the formal primitive of C^7, the FORMULA entries identify the same differential system and even derivatives, and OFFSET plus the two programs fix index zero and the factorial. Uniqueness of the formal flow and coefficient extraction identify the existential target with the source sequence. The congruence has no modulus restriction beyond positivity and allows a threshold depending on the modulus. Corollary 3.3 and Theorem 3.2 of Su give the full all-moduli assertion for this same column. Proposition 3.6, Appendix A.5 and the OEIS EXAMPLE provide source-specific checks. The displayed modulo-13 block starts at a(1), a rotation of the 72-cycle beginning at a(0).",
+  "source_digest": "a5852295dae4a97d4d6445a171569742617bfa77dfd47f94aeeda2adc66c143b",
+  "target_id": "proposition"
+}
